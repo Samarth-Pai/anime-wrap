@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="paper" data-issue="2026">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samarth Pai — Anime Wrap 2026</title>
+  <meta name="description" content="Personal Anime Wrap yearbook for 2026 & 2025 featuring anime posters, character portraits, studio picks, and TV-size openings & endings." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+JP:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a href="#top" class="masthead-brand">
+        <span class="hanko" aria-hidden="true">映</span>
+        <span class="brand-name">Samarth Pai</span>
+        <span class="brand-divider">/</span>
+        <span class="brand-sub">Anime Yearbook</span>
+      </a>
+
+      <nav class="issue-nav" role="tablist" aria-label="Select Year">
+        <button class="issue-btn is-active" data-year="2026" role="tab" aria-selected="true">2026</button>
+        <button class="issue-btn" data-year="2025" role="tab" aria-selected="false">2025</button>
+      </nav>
+
+      <div class="masthead-right">
+        <button id="modeToggle" class="icon-toggle" type="button" title="Toggle Paper / Sumi Dark Theme" aria-label="Toggle theme">
+          <span class="mode-dot"></span>
+          <span id="modeLabel">Sumi</span>
+        </button>
+        <a href="https://myanimelist.net/profile/Samarth-Pai" target="_blank" rel="noopener noreferrer" class="mal-link">
+          MAL Profile ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="cover">
+      <div class="wrap cover-grid">
+        <div class="cover-copy">
+          <div class="cover-meta">
+            <span id="issueLabel" class="mono-tag">ANNUAL EDITION · 2026</span>
+            <span id="jpYear" class="jp-stamp">二〇二六</span>
+          </div>
+          <h1 class="cover-title">
+            Anime Wrap <em id="coverYear">2026</em>
+          </h1>
+          <p id="coverBlurb" class="cover-blurb"></p>
+
+          <div class="cover-count-row">
+            <span id="titlesWatchedBadge" class="titles-count">72 titles watched</span>
+            <span class="cover-hint">Click any poster or character for MAL · Songs open TV-size on YouTube</span>
+          </div>
+
+          <div class="toc-block">
+            <span class="toc-heading">Contents</span>
+            <div id="tocLinks" class="toc-links"></div>
+          </div>
+        </div>
+
+        <div id="coverCollage" class="cover-collage" aria-label="Top 3 Series Collage"></div>
+      </div>
+    </section>
+
+    <section id="sec-series" class="editorial-section">
+      <div class="wrap">
+        <div class="sec-header">
+          <div class="sec-title-group">
+            <span class="sec-num" data-sec-num="series">01</span>
+            <h2 class="sec-title">Best Anime Series</h2>
+          </div>
+          <span class="sec-note">Top 10 · Links to MyAnimeList</span>
+        </div>
+
+        <div id="seriesFeatured" class="series-featured"></div>
+        <div id="seriesShelf" class="poster-shelf shelf-rest"></div>
+      </div>
+    </section>
+
+    <section id="sec-longest" class="editorial-section">
+      <div class="wrap">
+        <div class="sec-header">
+          <div class="sec-title-group">
+            <span class="sec-num" data-sec-num="longest">02</span>
+            <h2 class="sec-title">Longest Animes</h2>
+          </div>
+          <span class="sec-note">By episodes watched</span>
+        </div>
+        <div id="longestList" class="longest-list"></div>
+      </div>
+    </section>
+
+    <section id="sec-music" class="editorial-section">
+      <div class="wrap">
+        <div class="sec-header">
+          <div class="sec-title-group">
+            <span class="sec-num" data-sec-num="music">03</span>
+            <h2 class="sec-title">Openings &amp; Endings</h2>
+          </div>
+          <div id="musicFilter" class="text-tabs" role="tablist">
+            <button class="text-tab is-active" data-music="all">All</button>
+            <button class="text-tab" data-music="op">Openings</button>
+            <button class="text-tab" data-music="ed">Endings</button>
+          </div>
+        </div>
+        <div id="musicList" class="music-grid"></div>
+      </div>
+    </section>
+
+    <section id="sec-awards" class="editorial-section">
+      <div class="wrap">
+        <div class="sec-header">
+          <div class="sec-title-group">
+            <span class="sec-num" data-sec-num="awards">04</span>
+            <h2 class="sec-title">Category Picks</h2>
+          </div>
+          <div id="awardFilter" class="text-tabs wrap-tabs"></div>
+        </div>
+        <div id="awardsStack" class="awards-stack"></div>
+      </div>
+    </section>
+
+    <section id="sec-characters" class="editorial-section">
+      <div class="wrap">
+        <div class="sec-header">
+          <div class="sec-title-group">
+            <span class="sec-num" data-sec-num="characters">05</span>
+            <h2 class="sec-title">Character Awards</h2>
+          </div>
+          <div id="charFilter" class="text-tabs wrap-tabs"></div>
+        </div>
+        <div id="charactersStack" class="characters-stack"></div>
+      </div>
+    </section>
+
+    <section id="sec-studios" class="editorial-section">
+      <div class="wrap">
+        <div class="sec-header">
+          <div class="sec-title-group">
+            <span class="sec-num" data-sec-num="studios">06</span>
+            <h2 class="sec-title">Best Studios</h2>
+          </div>
+          <span class="sec-note">Links to MAL producer pages</span>
+        </div>
+        <div id="studioList" class="studio-grid"></div>
+      </div>
+    </section>
+</main>
+
+  <footer class="colophon">
+    <div class="wrap colophon-inner">
+      <div class="colophon-left">
+        <span class="hanko small" aria-hidden="true">映</span>
+        <div>
+          <strong>Samarth-Pai · Anime Wrap</strong>
+          <p>Posters &amp; portraits fetched live via AniList &amp; Jikan (MyAnimeList) APIs.</p>
+        </div>
+      </div>
+      <div class="colophon-actions">
+        <button id="refreshArtBtn" class="quiet-btn" type="button">Reload Artwork</button>
+        <a href="https://myanimelist.net/profile/Samarth-Pai" target="_blank" rel="noopener noreferrer" class="quiet-btn">MyAnimeList ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
