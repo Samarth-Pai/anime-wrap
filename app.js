@@ -803,20 +803,41 @@
     }));
   }
 
-  function applyMode(mode) {
-    document.documentElement.setAttribute('data-mode', mode);
-    document.getElementById('modeLabel').textContent = mode === 'paper' ? 'Sumi' : 'Paper';
-    try { localStorage.setItem(MODE_KEY, mode); } catch {}
+  const mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function resolveEffectiveMode(pref) {
+    if (pref === 'paper' || pref === 'sumi') return pref;
+    return mediaQuery && mediaQuery.matches ? 'sumi' : 'paper';
   }
 
+  function applyMode(pref, persist = true) {
+    const effective = resolveEffectiveMode(pref);
+    document.documentElement.setAttribute('data-mode', effective);
+    document.getElementById('modeLabel').textContent = effective === 'sumi' ? 'Paper' : 'Sumi';
+    if (persist) {
+      try { localStorage.setItem(MODE_KEY, pref); } catch {}
+    }
+  }
+
+  let modePref = 'system';
   try {
     const savedMode = localStorage.getItem(MODE_KEY);
-    if (savedMode === 'sumi' || savedMode === 'paper') applyMode(savedMode);
+    if (savedMode === 'sumi' || savedMode === 'paper') modePref = savedMode;
   } catch {}
+  applyMode(modePref, false);
+
+  if (mediaQuery) {
+    const onSystemChange = () => {
+      if (modePref === 'system') applyMode('system', false);
+    };
+    if (mediaQuery.addEventListener) mediaQuery.addEventListener('change', onSystemChange);
+    else if (mediaQuery.addListener) mediaQuery.addListener(onSystemChange);
+  }
 
   document.getElementById('modeToggle').addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-mode') || 'paper';
-    applyMode(current === 'paper' ? 'sumi' : 'paper');
+    const currentEffective = document.documentElement.getAttribute('data-mode') || resolveEffectiveMode('system');
+    modePref = currentEffective === 'sumi' ? 'paper' : 'sumi';
+    applyMode(modePref, true);
   });
 
   document.querySelectorAll('.issue-btn').forEach(btn => {
