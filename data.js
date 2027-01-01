@@ -634,7 +634,7 @@ window.ANIME_WRAP_DATA = {
                 61316
               ],
               "animeKeyword": "re:zero",
-              "malUrl": "https://myanimelist.net/character/118763/Subaru_Natsuki",
+              "malUrl": "https://myanimelist.net/character/118735/Subaru_Natsuk",
               "altSearch": "Natsuki Subaru"
             },
             {
@@ -673,7 +673,7 @@ window.ANIME_WRAP_DATA = {
               ],
               "animeKeyword": "jojo",
               "altSearch": "Joseph Joestar",
-              "malUrl": "https://myanimelist.net/character/2989/Joseph_Joestar",
+              "malUrl": "https://myanimelist.net/character/6356/Joseph_Joestar",
               "img": "https://cdn.myanimelist.net/images/characters/7/316615.jpg"
             },
             {

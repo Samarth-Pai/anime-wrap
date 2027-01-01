@@ -9,7 +9,7 @@
   const DATA = window.ANIME_WRAP_DATA;
   if (!DATA) return;
 
-  const CACHE_KEY = 'samarth_anime_wrap_cache_v5';
+  const CACHE_KEY = 'samarth_anime_wrap_cache_v6';
   const MODE_KEY = 'samarth_anime_wrap_mode';
   const CACHE_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 
@@ -132,8 +132,11 @@
         card.href = charData.malUrl;
       }
       const img = card.querySelector('img.art-img');
-      if (img && charData.img) {
-        paintImage(img, charData.img, charData.malImg || null);
+      if (!img) return;
+      const locked = card.dataset.lockedImg;
+      const targetUrl = locked || charData.img;
+      if (targetUrl) {
+        paintImage(img, targetUrl, charData.malImg || null);
       }
     });
   }
@@ -771,7 +774,7 @@
               ? cached.malUrl
               : `https://myanimelist.net/character.php?q=${encodeURIComponent(item.search || item.name)}`;
             return `
-              <a class="char-plate" href="${href}" target="_blank" rel="noopener noreferrer" data-char-key="${esc(k)}" title="Open ${esc(item.name)} on MyAnimeList">
+              <a class="char-plate" href="${href}" target="_blank" rel="noopener noreferrer" data-char-key="${esc(k)}"${item.img ? ` data-locked-img="${esc(item.img)}"` : ''} title="Open ${esc(item.name)} on MyAnimeList">
                 <div class="char-art">
                   <div class="art-fallback">
                     <span class="art-mono">${esc(monogram(item.name))}</span>
