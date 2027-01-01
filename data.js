@@ -271,12 +271,12 @@ window.ANIME_WRAP_DATA = {
         },
         {
           "rank": 2,
-          "anime": "Bleach: TYBW – The Calamity",
-          "song": "Rasen",
-          "artist": "9Lana",
-          "malId": 60636,
-          "fallbackMalId": 41467,
-          "youtubeId": "E2c3V6nxjCw",
+          "anime": "You and I Are Polar Opposites S2",
+          "song": "Unmei no Kimi",
+          "artist": "Mega Shinnosuke",
+          "malId": 63832,
+          "fallbackMalId": 60371,
+          "youtubeId": "FlqDBh8QjZk",
           "type": "ED"
         },
         {
@@ -489,21 +489,21 @@ window.ANIME_WRAP_DATA = {
             },
             {
               "rank": 3,
+              "title": "The Ramparts of Ice",
+              "malId": 64534,
+              "fallbackMalId": 60852
+            },
+            {
+              "rank": 4,
               "title": "Fire Force",
               "malId": 59229,
               "fallbackMalId": 38671
             },
             {
-              "rank": 4,
+              "rank": 5,
               "title": "You and I Are Polar Opposites",
               "malId": 63832,
               "fallbackMalId": 60371
-            },
-            {
-              "rank": 5,
-              "title": "Love Through a Prism",
-              "malId": 63019,
-              "fallbackMalId": 63019
             }
           ]
         },
@@ -629,9 +629,13 @@ window.ANIME_WRAP_DATA = {
               "search": "Subaru Natsuki",
               "franchiseMalIds": [
                 31240,
+                39587,
+                54857,
                 61316
               ],
-              "animeKeyword": "re:zero"
+              "animeKeyword": "re:zero",
+              "malUrl": "https://myanimelist.net/character/118763/Subaru_Natsuki",
+              "altSearch": "Natsuki Subaru"
             },
             {
               "rank": 2,
@@ -663,9 +667,14 @@ window.ANIME_WRAP_DATA = {
               "malCharId": 2989,
               "search": "Joseph Joestar",
               "franchiseMalIds": [
-                14719
+                14719,
+                20899,
+                26055
               ],
-              "animeKeyword": "jojo"
+              "animeKeyword": "jojo",
+              "altSearch": "Joseph Joestar",
+              "malUrl": "https://myanimelist.net/character/2989/Joseph_Joestar",
+              "img": "https://cdn.myanimelist.net/images/characters/7/316615.jpg"
             },
             {
               "rank": 5,
@@ -818,7 +827,8 @@ window.ANIME_WRAP_DATA = {
                 61316
               ],
               "animeKeyword": "re:zero",
-              "malUrl": "https://myanimelist.net/character/144826/Lye_Batenkaitos"
+              "malUrl": "https://myanimelist.net/character/144826/Lye_Batenkaitos",
+              "img": "https://cdn.myanimelist.net/images/characters/11/413734.jpg"
             },
             {
               "rank": 2,

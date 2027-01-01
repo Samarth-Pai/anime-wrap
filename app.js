@@ -9,7 +9,7 @@
   const DATA = window.ANIME_WRAP_DATA;
   if (!DATA) return;
 
-  const CACHE_KEY = 'samarth_anime_wrap_cache_v3';
+  const CACHE_KEY = 'samarth_anime_wrap_cache_v5';
   const MODE_KEY = 'samarth_anime_wrap_mode';
   const CACHE_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 
@@ -311,8 +311,11 @@
           const best = ranked[0];
           const img = best && best.image && (best.image.large || best.image.medium);
           if (img && !String(img).includes('default.jpg')) {
-            cache.chars[k] = Object.assign({}, cache.chars[k] || {}, { img });
-            paintCharacterCard(k, cache.chars[k]);
+            const prev = cache.chars[k] || {};
+            if (!item.malCharId || !prev.malImg) {
+              cache.chars[k] = Object.assign({}, prev, { img });
+              paintCharacterCard(k, cache.chars[k]);
+            }
           } else {
             missing.push(item);
           }
@@ -346,15 +349,14 @@
             if (!d) return;
             const candJpg = d.images && d.images.jpg && d.images.jpg.image_url;
             const candWebp = d.images && d.images.webp && d.images.webp.image_url;
-            const malImg = (!isPlaceholderImg(candWebp) && candWebp) || (!isPlaceholderImg(candJpg) && candJpg) || '';
+            const malImg = (!isPlaceholderImg(candJpg) && candJpg) || (!isPlaceholderImg(candWebp) && candWebp) || '';
             const malUrl = item.malUrl || d.url || `https://myanimelist.net/character/${item.malCharId}`;
-            const prev = cache.chars[k] || {};
             if (malImg) {
-              cache.chars[k] = { img: malImg, malImg, malUrl };
+              const finalImg = item.img || malImg;
+              cache.chars[k] = { img: finalImg, malImg, malUrl };
               saveCacheSoon();
               paintCharacterCard(k, cache.chars[k]);
             } else {
-              // Fallback to Jikan character pictures gallery if main portrait is a placeholder
               queueJikanJobs([{
                 key: `charPics:${item.malCharId}`,
                 url: `https://api.jikan.moe/v4/characters/${item.malCharId}/pictures`,
@@ -362,7 +364,6 @@
                   const pics = (picJson && Array.isArray(picJson.data)) ? picJson.data : [];
                   const firstPic = pics.map(p => p && p.jpg && p.jpg.image_url).find(u => !isPlaceholderImg(u));
                   if (firstPic) {
-                    const p2 = cache.chars[k] || {};
                     cache.chars[k] = { img: firstPic, malImg: firstPic, malUrl };
                     saveCacheSoon();
                     paintCharacterCard(k, cache.chars[k]);
@@ -796,7 +797,8 @@
     groups.forEach(cat => cat.items.forEach(item => {
       const k = charKey(item);
       if (item.img) {
-        paintCharacterCard(k, { img: item.img, malUrl: item.malUrl || (item.malCharId ? `https://myanimelist.net/character/${item.malCharId}` : '') });
+        const cachedUrl = cache.chars[k] && cache.chars[k].malUrl;
+        paintCharacterCard(k, { img: item.img, malImg: item.img, malUrl: item.malUrl || cachedUrl || (item.malCharId ? `https://myanimelist.net/character/${item.malCharId}` : '') });
       } else if (cache.chars[k]) {
         paintCharacterCard(k, cache.chars[k]);
       }
